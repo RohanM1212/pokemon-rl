@@ -22,14 +22,14 @@ TYPE_CHART = {
     "fighting": {"normal": 2, "fire": 1, "water": 1, "grass": 1, "electric": 1, "ice": 2, "fighting": 1, "poison": 0.5, "ground": 1, "rock": 2, "ghost": 0, "dragon": 1},
 }
 
-# move data for the 4 starter moves
-# [power, type] - power is base damage, type is used for effectiveness calc
 MOVE_DATA = [
-    (40, "normal"),   # move 1 - tackle/scratch/pound etc
-    (65, "normal"),   # move 2
-    (60, "water"),    # move 3 - water gun for mudkip etc
-    (80, "normal"),   # move 4
+    (90, "normal", "recoil"),
+    (60, "water", None),
+    (60, "electric", None),
+    (40, "grass", "drain"),
 ]
+
+ENEMY_TYPES = ["normal", "fire", "water", "grass", "rock"]
 
 def get_effectiveness(move_type, defender_type):
     # look up the multiplier, default to 1 if we don't have it
@@ -40,7 +40,7 @@ def get_effectiveness(move_type, defender_type):
 
 class PokemonBattleEnv(gym.Env):
 
-    def __init__(self, use_live_memory=True, reward_version=1):
+    def __init__(self, use_live_memory=True, reward_version=1, speed_weight=0.02):
         super().__init__()
 
         self.use_live_memory = use_live_memory
@@ -48,6 +48,7 @@ class PokemonBattleEnv(gym.Env):
         # reward_version lets us swap between reward functions without rewriting the class
         # v1 = original, v2 = speed bonus, v3 = type effectiveness, v4 = HP preservation + tuned speed, with a tunable risk weight
         self.reward_version = reward_version
+        self.speed_weight = speed_weight
 
         # 4 moves + switch + item
         self.action_space = spaces.Discrete(4)
@@ -59,7 +60,7 @@ class PokemonBattleEnv(gym.Env):
         self.observation_space = spaces.Box(
             low=0,
             high=1000,
-            shape=(11,),
+            shape=(15,),
             dtype=np.float32
         )
 
@@ -139,7 +140,7 @@ class PokemonBattleEnv(gym.Env):
             reward -= (damage_taken / max(self.player_max_hp, 1)) * 1.5
             hp_weight = 5.86  # tunable risk knob: below this trends reckless, above it cautious
             if self.enemy_hp <= 0:
-                reward += (self.max_turns - self.turn_count) / max(self.turn_count, 1)   # speed
+                reward += (self.max_turns - self.turn_count) * self.speed_weight   # speed
                 reward += (self.player_hp / max(self.player_max_hp, 1)) * hp_weight  # HP retention
             if action < 4:
                 eff = get_effectiveness(MOVE_DATA[action][1], self.enemy_type)
@@ -168,8 +169,10 @@ class PokemonBattleEnv(gym.Env):
                 print("battle found, starting episode")
         else:
             # randomized fallback for testing without mgba
-            self.player_level  = np.random.randint(5, 50)
-            self.enemy_level   = np.random.randint(5, 50)
+            self.enemy_type = str(self.np_random.choice(ENEMY_TYPES))
+            self.player_level  = int(self.np_random.integers(5, 50))
+            self.enemy_level   = self.player_level + int(self.np_random.integers(-6, 7))
+            self.enemy_level = max(5, min(50, self.enemy_level))
             self.player_max_hp = self.player_level * 3 + 10
             self.enemy_max_hp  = self.enemy_level * 3 + 10
             self.player_hp     = self.player_max_hp
@@ -207,24 +210,49 @@ class PokemonBattleEnv(gym.Env):
             damage_taken = max(0, prev_player_hp - self.player_hp)
 
         else:
-            # simulated combat, same reward function logic
-            if action < 4:
-                move_power    = self.moves[action]
-                move_type     = MOVE_DATA[action][1]
-                effectiveness = get_effectiveness(move_type, self.enemy_type)
-                damage_dealt  = max(1, int(move_power * self.player_level / (self.enemy_level * 2) * effectiveness))
-                self.enemy_hp = max(0, self.enemy_hp - damage_dealt)
-            elif action == 4:
-                # item use, heals a little but costs a turn
-                heal = min(20, self.player_max_hp - self.player_hp)
-                self.player_hp += heal
-            elif action == 5:
-                # switching costs a turn with no benefit here
-                pass
+            if 0 <= action < 4:
+                move_power, move_type, effect = MOVE_DATA[action]
+                effectiveness = get_effectiveness(
+                    move_type, self.enemy_type
+                )
 
-            enemy_damage   = max(1, int(40 * self.enemy_level / (self.player_level * 2)))
-            self.player_hp = max(0, self.player_hp - enemy_damage)
-            damage_taken   = enemy_damage
+                raw_damage = (
+                    move_power
+                    * self.player_level
+                    / (self.enemy_level * 2)
+                    * effectiveness
+                    * 0.6
+                )
+
+                if effectiveness == 0:
+                    damage_dealt = 0
+                else:
+                    damage_dealt = max(1, int(raw_damage))
+
+                damage_dealt = min(damage_dealt, self.enemy_hp)
+                self.enemy_hp -= damage_dealt
+
+                if effect == "recoil":
+                    recoil = min(self.player_hp, damage_dealt // 3)
+                    self.player_hp -= recoil
+                    damage_taken += recoil
+
+                elif effect == "drain":
+                    heal = damage_dealt // 2
+                    self.player_hp = min(
+                        self.player_max_hp,
+                        self.player_hp + heal
+                    )
+
+            if self.enemy_hp > 0 and self.player_hp > 0:
+                enemy_damage = max(
+                    1,
+                    int(25 * self.enemy_level / (self.player_level * 2))
+                )
+
+                actual_damage = min(self.player_hp, enemy_damage)
+                self.player_hp -= actual_damage
+                damage_taken += actual_damage
 
         if self.enemy_hp <= 0:
             terminated = True
@@ -238,13 +266,14 @@ class PokemonBattleEnv(gym.Env):
 
         reward = self._calculate_reward(action, damage_dealt, damage_taken, terminated, truncated)
 
-        if terminated or truncated:
-            win_rate = self.wins / max(self.total_episodes, 1)
-            print(f"episode {self.total_episodes} done | result: {'win' if self.enemy_hp <= 0 else 'loss'} | turns: {self.turn_count} | win rate: {win_rate:.2%}")
-
         return self._get_observation(), reward, terminated, truncated, {}
 
     def _get_observation(self):
+        type_multipliers = [
+            get_effectiveness(move[1], self.enemy_type)
+            for move in MOVE_DATA
+        ]
+
         return np.array([
             self.player_hp,
             self.player_max_hp,
@@ -256,7 +285,8 @@ class PokemonBattleEnv(gym.Env):
             self.moves[1],
             self.moves[2],
             self.moves[3],
-            self.max_turns - self.turn_count  # turns remaining so agent knows how much time it has
+            self.max_turns - self.turn_count,
+            *type_multipliers
         ], dtype=np.float32)
 
     def render(self):

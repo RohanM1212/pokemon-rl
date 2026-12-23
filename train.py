@@ -1,44 +1,123 @@
-from environment import PokemonBattleEnv
+from collections import Counter, defaultdict
+
+import numpy as np
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_checker import check_env
-import os
 
-# check with simulation so mgba doesn't need to be open
-check_env_instance = PokemonBattleEnv(use_live_memory=False)
-print("Checking environment...")
-check_env(check_env_instance)
-print("Environment check passed.")
+from environment import PokemonBattleEnv
 
-# change reward_version here to test different reward functions
-# v1 = original, v2 = speed bonus, v3 = type effectiveness, v4 = health preservation
-# document what happens with each version in devlog
-REWARD_VERSION = 4
 
-env = PokemonBattleEnv(use_live_memory=False, reward_version=REWARD_VERSION)
+SEED = 42
+TRAIN_TIMESTEPS = 100_000
+EVAL_BATTLES = 500
 
-model = PPO(
-    "MlpPolicy",
-    env,
-    verbose=1,
-    tensorboard_log="./logs/"
-)
+MOVE_NAMES = [
+    "Normal Recoil",
+    "Water",
+    "Electric",
+    "Grass Drain",
+]
 
-print(f"Starting training with reward version {REWARD_VERSION}...")
-model.learn(total_timesteps=100_000)
 
-os.makedirs("models", exist_ok=True)
-model.save(f"models/pokemon_battle_agent_v{REWARD_VERSION}")
-print(f"Training complete. Model saved as pokemon_battle_agent_v{REWARD_VERSION}.")
+def evaluate_model(model, version):
+    env = PokemonBattleEnv(
+        use_live_memory=False,
+        reward_version=version
+    )
 
-print("\nTesting trained agent...")
-obs, _ = env.reset()
-total_reward = 0
-for i in range(200):
-    action, _ = model.predict(obs)
-    obs, reward, terminated, truncated, _ = env.step(action)
-    total_reward += reward
-    env.render()
-    if terminated or truncated:
-        print(f"Battle ended. Total reward: {total_reward:.2f}")
-        obs, _ = env.reset()
-        total_reward = 0
+    wins = 0
+    total_turns = 0
+    total_hp = 0
+    total_hp_percent = 0
+
+    move_counts = defaultdict(Counter)
+
+    for battle in range(EVAL_BATTLES):
+        obs, _ = env.reset(seed=10_000 + battle)
+        enemy_type = env.enemy_type
+
+        terminated = False
+        truncated = False
+
+        while not (terminated or truncated):
+            action, _ = model.predict(
+                obs,
+                deterministic=True
+            )
+            action = int(action)
+
+            move_counts[enemy_type][action] += 1
+
+            obs, reward, terminated, truncated, _ = env.step(action)
+
+        if env.enemy_hp <= 0 and env.player_hp > 0:
+            wins += 1
+
+        total_turns += env.turn_count
+        total_hp += env.player_hp
+        total_hp_percent += (
+            env.player_hp / max(env.player_max_hp, 1)
+        )
+
+    print(f"\n===== VERSION {version}: EVALUATION =====")
+    print(f"Battles:       {EVAL_BATTLES}")
+    print(f"Win rate:      {wins / EVAL_BATTLES:.2%}")
+    print(f"Average turns: {total_turns / EVAL_BATTLES:.2f}")
+    print(f"Average HP:    {total_hp / EVAL_BATTLES:.2f}")
+    print(f"Average HP %: {total_hp_percent / EVAL_BATTLES:.2%}")
+
+    print("\nMove selection by enemy type:")
+
+    for enemy_type in sorted(move_counts):
+        counts = move_counts[enemy_type]
+        total = sum(counts.values())
+
+        print(f"\n  Against {enemy_type} ({total} turns):")
+
+        for action, name in enumerate(MOVE_NAMES):
+            count = counts[action]
+            print(f"    {name:15s} {count / total:6.2%} ({count})")
+
+    env.close()
+
+
+def main():
+    check_env_instance = PokemonBattleEnv(
+        use_live_memory=False,
+        reward_version=1
+    )
+
+    check_env(check_env_instance)
+    check_env_instance.close()
+    print("Environment check passed.")
+
+    for version in range(1, 5):
+        print(f"\n===== TRAINING VERSION {version} =====")
+
+        env = PokemonBattleEnv(
+            use_live_memory=False,
+            reward_version=version
+        )
+
+        model = PPO(
+            "MlpPolicy",
+            env,
+            seed=SEED,
+            verbose=0,
+            tensorboard_log="./logs/"
+        )
+
+        model.learn(
+            total_timesteps=TRAIN_TIMESTEPS,
+            tb_log_name=f"reward_v{version}"
+        )
+
+        model.save(f"models/pokemon_battle_agent_v{version}")
+        print(f"Saved model v{version}.")
+
+        evaluate_model(model, version)
+        env.close()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,164 @@
+
+########## SPEED WEIGHT 0.02 ##########
+
+===== VERSION 4: EVALUATION =====
+Battles:       500
+Win rate:      90.00%
+Average turns: 4.58
+Average HP:    45.71
+Average HP %: 51.32%
+
+Move selection by enemy type:
+
+  Against fire (473 turns):
+    Normal Recoil   10.99% (52)
+    Water           34.25% (162)
+    Electric        16.07% (76)
+    Grass Drain     38.69% (183)
+
+  Against grass (478 turns):
+    Normal Recoil   69.04% (330)
+    Water           12.34% (59)
+    Electric        16.11% (77)
+    Grass Drain      2.51% (12)
+
+  Against normal (492 turns):
+    Normal Recoil    8.94% (44)
+    Water           36.59% (180)
+    Electric        24.19% (119)
+    Grass Drain     30.28% (149)
+
+  Against rock (347 turns):
+    Normal Recoil    4.03% (14)
+    Water           45.53% (158)
+    Electric        17.00% (59)
+    Grass Drain     33.43% (116)
+
+  Against water (498 turns):
+    Normal Recoil    8.03% (40)
+    Water           29.32% (146)
+    Electric        24.10% (120)
+    Grass Drain     38.55% (192)
+
+########## SPEED WEIGHT 0.03 ##########
+
+===== VERSION 4: EVALUATION =====
+Battles:       500
+Win rate:      88.00%
+Average turns: 4.32
+Average HP:    47.34
+Average HP %: 51.59%
+
+Move selection by enemy type:
+
+  Against fire (440 turns):
+    Normal Recoil   20.00% (88)
+    Water           22.73% (100)
+    Electric        42.95% (189)
+    Grass Drain     14.32% (63)
+
+  Against grass (471 turns):
+    Normal Recoil   76.01% (358)
+    Water            3.61% (17)
+    Electric        20.38% (96)
+    Grass Drain      0.00% (0)
+
+  Against normal (428 turns):
+    Normal Recoil   31.07% (133)
+    Water           14.95% (64)
+    Electric        35.51% (152)
+    Grass Drain     18.46% (79)
+
+  Against rock (376 turns):
+    Normal Recoil    0.27% (1)
+    Water           29.52% (111)
+    Electric        23.14% (87)
+    Grass Drain     47.07% (177)
+
+  Against water (446 turns):
+    Normal Recoil   15.92% (71)
+    Water           11.21% (50)
+    Electric        19.73% (88)
+    Grass Drain     53.14% (237)
+
+########## SPEED WEIGHT 0.04 ##########
+
+===== VERSION 4: EVALUATION =====
+Battles:       500
+Win rate:      89.60%
+Average turns: 3.96
+Average HP:    44.31
+Average HP %: 49.83%
+
+Move selection by enemy type:
+
+  Against fire (419 turns):
+    Normal Recoil   27.68% (116)
+    Water           30.55% (128)
+    Electric        21.48% (90)
+    Grass Drain     20.29% (85)
+
+  Against grass (427 turns):
+    Normal Recoil   88.76% (379)
+    Water            0.23% (1)
+    Electric        11.01% (47)
+    Grass Drain      0.00% (0)
+
+  Against normal (363 turns):
+    Normal Recoil   69.70% (253)
+    Water            1.93% (7)
+    Electric        16.25% (59)
+    Grass Drain     12.12% (44)
+
+  Against rock (332 turns):
+    Normal Recoil    0.00% (0)
+    Water           50.60% (168)
+    Electric         6.63% (22)
+    Grass Drain     42.77% (142)
+
+  Against water (438 turns):
+    Normal Recoil   44.06% (193)
+    Water            8.22% (36)
+    Electric        15.30% (67)
+    Grass Drain     32.42% (142)
+
+########## SPEED WEIGHT 0.05 ##########
+
+===== VERSION 4: EVALUATION =====
+Battles:       500
+Win rate:      89.00%
+Average turns: 3.71
+Average HP:    41.79
+Average HP %: 47.70%
+
+Move selection by enemy type:
+
+  Against fire (278 turns):
+    Normal Recoil    0.36% (1)
+    Water           99.64% (277)
+    Electric         0.00% (0)
+    Grass Drain      0.00% (0)
+
+  Against grass (436 turns):
+    Normal Recoil   81.65% (356)
+    Water           12.39% (54)
+    Electric         1.83% (8)
+    Grass Drain      4.13% (18)
+
+  Against normal (395 turns):
+    Normal Recoil   44.05% (174)
+    Water           46.08% (182)
+    Electric         0.76% (3)
+    Grass Drain      9.11% (36)
+
+  Against rock (280 turns):
+    Normal Recoil    0.00% (0)
+    Water           100.00% (280)
+    Electric         0.00% (0)
+    Grass Drain      0.00% (0)
+
+  Against water (468 turns):
+    Normal Recoil   75.21% (352)
+    Water           18.38% (86)
+    Electric         2.14% (10)
+    Grass Drain      4.27% (20)

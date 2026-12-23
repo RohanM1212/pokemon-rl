@@ -1,0 +1,169 @@
+Environment check passed.
+
+===== TRAINING VERSION 1 =====
+Saved model v1.
+
+===== VERSION 1: EVALUATION =====
+Battles:       500
+Win rate:      84.00%
+Average turns: 4.49
+Average HP:    29.48
+Average HP %: 36.60%
+
+Move selection by enemy type:
+
+  Against fire (319 turns):
+    Normal Recoil   53.29% (170)
+    Water           44.51% (142)
+    Electric         2.19% (7)
+    Grass Drain      0.00% (0)
+
+  Against grass (537 turns):
+    Normal Recoil   45.62% (245)
+    Water           43.39% (233)
+    Electric        10.99% (59)
+    Grass Drain      0.00% (0)
+
+  Against normal (387 turns):
+    Normal Recoil   52.45% (203)
+    Water           43.41% (168)
+    Electric         4.13% (16)
+    Grass Drain      0.00% (0)
+
+  Against rock (425 turns):
+    Normal Recoil   57.65% (245)
+    Water           33.88% (144)
+    Electric         8.47% (36)
+    Grass Drain      0.00% (0)
+
+  Against water (575 turns):
+    Normal Recoil   49.39% (284)
+    Water           47.30% (272)
+    Electric         3.30% (19)
+    Grass Drain      0.00% (0)
+
+===== TRAINING VERSION 2 =====
+Saved model v2.
+
+===== VERSION 2: EVALUATION =====
+Battles:       500
+Win rate:      87.20%
+Average turns: 4.05
+Average HP:    39.16
+Average HP %: 45.28%
+
+Move selection by enemy type:
+
+  Against fire (294 turns):
+    Normal Recoil   15.31% (45)
+    Water           75.51% (222)
+    Electric         9.18% (27)
+    Grass Drain      0.00% (0)
+
+  Against grass (465 turns):
+    Normal Recoil   70.54% (328)
+    Water           15.27% (71)
+    Electric        14.19% (66)
+    Grass Drain      0.00% (0)
+
+  Against normal (413 turns):
+    Normal Recoil   30.99% (128)
+    Water           59.32% (245)
+    Electric         9.69% (40)
+    Grass Drain      0.00% (0)
+
+  Against rock (303 turns):
+    Normal Recoil   15.18% (46)
+    Water           82.84% (251)
+    Electric         1.98% (6)
+    Grass Drain      0.00% (0)
+
+  Against water (548 turns):
+    Normal Recoil   45.44% (249)
+    Water           43.98% (241)
+    Electric        10.58% (58)
+    Grass Drain      0.00% (0)
+
+===== TRAINING VERSION 3 =====
+Saved model v3.
+
+===== VERSION 3: EVALUATION =====
+Battles:       500
+Win rate:      88.60%
+Average turns: 3.70
+Average HP:    34.23
+Average HP %: 38.78%
+
+Move selection by enemy type:
+
+  Against fire (315 turns):
+    Normal Recoil   52.70% (166)
+    Water           45.08% (142)
+    Electric         2.22% (7)
+    Grass Drain      0.00% (0)
+
+  Against grass (413 turns):
+    Normal Recoil   95.40% (394)
+    Water            4.60% (19)
+    Electric         0.00% (0)
+    Grass Drain      0.00% (0)
+
+  Against normal (324 turns):
+    Normal Recoil   95.68% (310)
+    Water            3.40% (11)
+    Electric         0.93% (3)
+    Grass Drain      0.00% (0)
+
+  Against rock (365 turns):
+    Normal Recoil   40.82% (149)
+    Water           58.90% (215)
+    Electric         0.27% (1)
+    Grass Drain      0.00% (0)
+
+  Against water (435 turns):
+    Normal Recoil   94.02% (409)
+    Water            5.98% (26)
+    Electric         0.00% (0)
+    Grass Drain      0.00% (0)
+
+===== TRAINING VERSION 4 =====
+Saved model v4.
+
+===== VERSION 4: EVALUATION =====
+Battles:       500
+Win rate:      90.00%
+Average turns: 4.58
+Average HP:    45.71
+Average HP %: 51.32%
+
+Move selection by enemy type:
+
+  Against fire (473 turns):
+    Normal Recoil   10.99% (52)
+    Water           34.25% (162)
+    Electric        16.07% (76)
+    Grass Drain     38.69% (183)
+
+  Against grass (478 turns):
+    Normal Recoil   69.04% (330)
+    Water           12.34% (59)
+    Electric        16.11% (77)
+    Grass Drain      2.51% (12)
+
+  Against normal (492 turns):
+    Normal Recoil    8.94% (44)
+    Water           36.59% (180)
+    Electric        24.19% (119)
+    Grass Drain     30.28% (149)
+
+  Against rock (347 turns):
+    Normal Recoil    4.03% (14)
+    Water           45.53% (158)
+    Electric        17.00% (59)
+    Grass Drain     33.43% (116)
+
+  Against water (498 turns):
+    Normal Recoil    8.03% (40)
+    Water           29.32% (146)
+    Electric        24.10% (120)
+    Grass Drain     38.55% (192)
