@@ -34,7 +34,7 @@ Training uses PPO from stable-baselines3, which is the standard starting point f
 
 The reward function is the most important part of this project and the hardest part to get right.
 
-I built three versions. The first was a naive baseline that taught the agent to fight but gave it no concept of time. A win in 3 turns looked identical to a win in 49 turns. The second added a speed bonus and made the agent aggressive, but it became reckless, tanking hits it should have avoided just to end fights faster. The third added type effectiveness from the actual game data and is where the agent finally started making context-dependent decisions instead of just spamming the highest power move.
+I built four versions. The first was a naive baseline that taught the agent to fight but gave it no concept of time. A win in 3 turns looked identical to a win in 49 turns. The second added a speed bonus and made the agent aggressive, but it became reckless, tanking hits it should have avoided just to end fights faster. The third added a type effectiveness bonus, which has no effect yet because the enemy's type is hardcoded. The fourth rewards finishing with health left.
 
 Every version is documented in the devlog folder. The failed versions are as useful as the working ones because they show exactly what the agent optimizes for when you are not careful enough about what you are asking it to do.
 
@@ -50,7 +50,7 @@ See ROBOTICS.md for the full writeup on how this connects to autonomous systems 
 
 ## Status
 
-Environment, training pipeline, and mGBA memory bridge are working. Three reward function versions complete and documented. Demo video coming.
+Environment, training pipeline, and mGBA memory bridge are working. Four reward function versions documented. The setups used to train the earlier versions weren't saved.
 
 ---
 
